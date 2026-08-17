@@ -144,7 +144,7 @@
   </ItemDefinitionGroup>
 
   <ItemGroup>
-    <!-- Keep source list in sync with CMakeLists.txt. -->
+    <!-- Native VS project builds lesson1_base only; homework targets (hw1/hw1_answer) are CMake-only. -->
     <ClCompile Include="..\src\main.c" />
     <ClCompile Include="..\src\log.c" />
     <ClCompile Include="..\src\config.c" />
