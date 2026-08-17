@@ -12,6 +12,8 @@ add_executable(lesson4_base
     src/app/hello_module.c
     src/app/chassis_app.c
     src/app/gimbal_app.c
+    src/hw/chassis_hw.c
+    src/hw/gimbal_hw.c
     src/utils/log.c
     src/config/config.c
 )

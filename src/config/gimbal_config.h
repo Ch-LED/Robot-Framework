@@ -1,0 +1,7 @@
+#ifndef GIMBAL_CONFIG_H
+#define GIMBAL_CONFIG_H
+
+#define GIMBAL_MAX_ANGLE 90.0f
+#define GIMBAL_RETURN_SPEED 1.0f
+
+#endif

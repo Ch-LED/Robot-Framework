@@ -2,6 +2,7 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="app" />
+    <Filter Include="hw" />
     <Filter Include="core" />
     <Filter Include="utils" />
     <Filter Include="config" />
@@ -25,6 +26,12 @@
     </ClCompile>
     <ClCompile Include="..\src\app\gimbal_app.c">
       <Filter>app</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\hw\chassis_hw.c">
+      <Filter>hw</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\hw\gimbal_hw.c">
+      <Filter>hw</Filter>
     </ClCompile>
     <ClCompile Include="..\src\app\hello_module.c">
       <Filter>app</Filter>
@@ -58,6 +65,12 @@
     <ClInclude Include="..\src\app\gimbal_app.h">
       <Filter>app</Filter>
     </ClInclude>
+    <ClInclude Include="..\src\hw\chassis_hw.h">
+      <Filter>hw</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\hw\gimbal_hw.h">
+      <Filter>hw</Filter>
+    </ClInclude>
     <ClInclude Include="..\src\app\hello_module.h">
       <Filter>app</Filter>
     </ClInclude>
@@ -65,6 +78,12 @@
       <Filter>utils</Filter>
     </ClInclude>
     <ClInclude Include="..\src\config\config.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\config\chassis_config.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\config\gimbal_config.h">
       <Filter>config</Filter>
     </ClInclude>
   </ItemGroup>

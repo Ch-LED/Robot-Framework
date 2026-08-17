@@ -156,6 +156,8 @@
     <ClCompile Include="..\src\app\heartbeat_module.c" />
     <ClCompile Include="..\src\app\chassis_app.c" />
     <ClCompile Include="..\src\app\gimbal_app.c" />
+    <ClCompile Include="..\src\hw\chassis_hw.c" />
+    <ClCompile Include="..\src\hw\gimbal_hw.c" />
     <ClCompile Include="..\src\app\hello_module.c" />
     <ClCompile Include="..\src\utils\log.c" />
     <ClCompile Include="..\src\config\config.c" />
@@ -168,9 +170,13 @@
     <ClInclude Include="..\src\app\heartbeat_module.h" />
     <ClInclude Include="..\src\app\chassis_app.h" />
     <ClInclude Include="..\src\app\gimbal_app.h" />
+    <ClInclude Include="..\src\hw\chassis_hw.h" />
+    <ClInclude Include="..\src\hw\gimbal_hw.h" />
     <ClInclude Include="..\src\app\hello_module.h" />
     <ClInclude Include="..\src\utils\log.h" />
     <ClInclude Include="..\src\config\config.h" />
+    <ClInclude Include="..\src\config\chassis_config.h" />
+    <ClInclude Include="..\src\config\gimbal_config.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

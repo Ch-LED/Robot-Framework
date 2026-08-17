@@ -1,6 +1,7 @@
 #include "utils/log.h"
 #include "core/event.h"
 #include "gimbal_app.h"
+#include "hw/gimbal_hw.h"
 
 typedef enum {
     GIMBAL_IDLE = 0,
@@ -44,6 +45,7 @@ void gimbal_update(void) {
     case GIMBAL_LOST:
         log_info("target lost, returning to center");
         current_state = GIMBAL_RETURNING;
+        gimbal_hw_set_angle(0.0f, 0.0f);
         {
             event_t evt = {0};
             evt.type = EVENT_GIMBAL_RETURN_DONE;
