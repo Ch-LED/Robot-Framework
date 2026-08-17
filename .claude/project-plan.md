@@ -38,7 +38,7 @@
 - 产出：command、event、EVENT_LOG_MESSAGE / EVENT_SYSTEM_PING、hw3。
 - 完成标准：`system ping` → 日志打印 `pong`。
 
-### Phase 4: 第 4 课 — 事件驱动底盘与云台状态机
+### Phase 4: 第 4 课 — 事件驱动底盘与云台状态机  ✅ 完成（2026-08-17）
 - commit 11–13；覆盖：速度向量、云台四态状态机、app/hw/config 分工。
 - 产出：chassis、gimbal、chassis_hw / gimbal_hw、hw4。
 - 完成标准：`gimbal found/lost` 走完 IDLE→TRACKING→LOST→RETURNING→IDLE。

@@ -63,3 +63,15 @@
   - 事件总线最终用函数指针订阅/发布（单例），不再硬编码 switch；教案先教 switch 再教函数指针，后续开发统一函数指针版。
   - 作业自包含（同步简化版），输出用 log_info、枚举加 HW_ 前缀避冲突。
 - 下一步: Phase 4 —— 第4课 事件驱动底盘与云台状态机（chassis / gimbal 状态机 + hw4）。
+
+## 2026-08-17 Session 1（续）— Phase 4 完成
+- 完成内容:
+  - 第4课四提交：底盘模块（EVENT_CHASSIS_SET_TWIST + vx/vy/wz + 订阅）→ 云台四态状态机 → app/hw/config 分层（chassis_hw/gimbal_hw + chassis_config/gimbal_config）。
+  - event_t 加 float 字段 vx/vy/wz（固定字段，不用 union）。
+  - 作业 hw4/hw4_answer（补全 GIMBAL_LOST 分支）。
+  - 双通道编译验证通过。
+- 决策记录:
+  - 事件分发用函数指针订阅/发布（承接第三课），底盘/云台在 init 里 event_subscribe，不碰 event.c。
+  - 分层：app 管业务（状态机/订阅）、hw 管硬件（模拟电机）、config 管参数（MAX_SPEED 钳制）。
+  - 作业循环用 while(1)+sleep（非 EOF break），保证 update 发布的 RETURN_DONE 能被下一轮 event_process 处理。
+- 下一步: Phase 5 —— 第5课 炮塔状态机与新增模块实战（shooter 状态机 + 模块模板 + hw5）。
