@@ -32,3 +32,17 @@ add_executable(hw3_answer
     src/core/event.c
 )
 target_include_directories(hw3_answer PRIVATE src)
+
+add_executable(hw4
+    src/homework/homework_4.c
+    src/utils/log.c
+    src/core/event.c
+)
+target_include_directories(hw4 PRIVATE src)
+
+add_executable(hw4_answer
+    src/homework/homework_4_answer.c
+    src/utils/log.c
+    src/core/event.c
+)
+target_include_directories(hw4_answer PRIVATE src)
