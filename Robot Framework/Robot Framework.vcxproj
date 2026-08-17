@@ -148,7 +148,7 @@
   </ItemDefinitionGroup>
 
   <ItemGroup>
-    <!-- Native VS project builds lesson2_base only; homework targets (hw1/hw1_answer) are CMake-only. -->
+    <!-- Native VS project builds lesson2_base only; homework targets (hw2/hw2_answer) are CMake-only. -->
     <ClCompile Include="..\src\main.c" />
     <ClCompile Include="..\src\core\module_registry.c" />
     <ClCompile Include="..\src\app\heartbeat_module.c" />
