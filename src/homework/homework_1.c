@@ -1,5 +1,5 @@
-#include "log.h"
-#include "config.h"
+#include "utils/log.h"
+#include "config/config.h"
 
 #ifdef _WIN32
 #include <windows.h>

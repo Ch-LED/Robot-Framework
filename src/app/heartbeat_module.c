@@ -1,8 +1,7 @@
-#include "log.h"
+#include "utils/log.h"
 #include "heartbeat_module.h"
 
 int heartbeat_init(void) {
-    log_info("heartbeat init ok");
     return 0;
 }
 

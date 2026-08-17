@@ -79,6 +79,7 @@
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
@@ -97,6 +98,7 @@
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
@@ -113,6 +115,7 @@
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
@@ -131,6 +134,7 @@
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
@@ -144,19 +148,21 @@
   </ItemDefinitionGroup>
 
   <ItemGroup>
-    <!-- Native VS project builds lesson1_base only; homework targets (hw1/hw1_answer) are CMake-only. -->
+    <!-- Native VS project builds lesson2_base only; homework targets (hw1/hw1_answer) are CMake-only. -->
     <ClCompile Include="..\src\main.c" />
-    <ClCompile Include="..\src\log.c" />
-    <ClCompile Include="..\src\config.c" />
-    <ClCompile Include="..\src\heartbeat_module.c" />
-    <ClCompile Include="..\src\hello_module.c" />
+    <ClCompile Include="..\src\core\module_registry.c" />
+    <ClCompile Include="..\src\app\heartbeat_module.c" />
+    <ClCompile Include="..\src\app\hello_module.c" />
+    <ClCompile Include="..\src\utils\log.c" />
+    <ClCompile Include="..\src\config\config.c" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\src\log.h" />
-    <ClInclude Include="..\src\config.h" />
-    <ClInclude Include="..\src\module.h" />
-    <ClInclude Include="..\src\heartbeat_module.h" />
-    <ClInclude Include="..\src\hello_module.h" />
+    <ClInclude Include="..\src\core\module.h" />
+    <ClInclude Include="..\src\core\module_registry.h" />
+    <ClInclude Include="..\src\app\heartbeat_module.h" />
+    <ClInclude Include="..\src\app\hello_module.h" />
+    <ClInclude Include="..\src\utils\log.h" />
+    <ClInclude Include="..\src\config\config.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
