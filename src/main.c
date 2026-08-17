@@ -1,4 +1,5 @@
 #include "log.h"
+#include "config.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -9,10 +10,10 @@
 #endif
 
 int main(void) {
-    log_info("hello robot");
+    log_info("%s", g_config.robot_name);
     while (1) {
         log_info("tick");
-        sleep_ms(1000);
+        sleep_ms(g_config.tick_interval_ms);
     }
     return 0;
 }

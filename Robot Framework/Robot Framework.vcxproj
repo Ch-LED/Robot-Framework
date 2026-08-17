@@ -147,9 +147,11 @@
     <!-- Keep source list in sync with CMakeLists.txt. -->
     <ClCompile Include="..\src\main.c" />
     <ClCompile Include="..\src\log.c" />
+    <ClCompile Include="..\src\config.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\src\log.h" />
+    <ClInclude Include="..\src\config.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
