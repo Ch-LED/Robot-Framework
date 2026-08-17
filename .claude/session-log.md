@@ -48,3 +48,18 @@
   - 作业结构：homework_module.c（补 update）+ homework_2.c（补注册表行 + 补 init/update 遍历循环），复用框架 heartbeat 作基座；TODO 只标目标不亮答案。
   - init 不自打日志，由 module_init_all 统一打 "init ok: %s"。
 - 下一步: Phase 3 —— 第3课 命令解析与事件总线（command / event + hw3）。
+
+## 2026-08-17 Session 1（续）— Phase 3 完成
+- 完成内容:
+  - 第3课五提交：命令解析 → switch 事件总线 → system ping → 函数指针订阅/发布事件总线（单例 event_bus_t + event_subscribe）→ 作业。
+  - event_t 用 char data[64] 拷贝（避免输入缓冲悬空指针）。
+  - 作业 hw3/hw3_answer（自包含，无队列同步简化版，3 处 TODO 三步法）。
+  - 双通道编译验证通过。
+- 遇到的问题:
+  - VS 原生工程 SDLCheck(/sdl) 把 strncpy 报 C4996，已加 _CRT_SECURE_NO_WARNINGS 到 CMake + .vcxproj 四处。
+  - fgets 阻塞导致 tick 不再连续（教案简化设计，已确认接受）。
+- 决策记录:
+  - event_t 数据用固定数组拷贝而非指针，避免悬空。
+  - 事件总线最终用函数指针订阅/发布（单例），不再硬编码 switch；教案先教 switch 再教函数指针，后续开发统一函数指针版。
+  - 作业自包含（同步简化版），输出用 log_info、枚举加 HW_ 前缀避冲突。
+- 下一步: Phase 4 —— 第4课 事件驱动底盘与云台状态机（chassis / gimbal 状态机 + hw4）。

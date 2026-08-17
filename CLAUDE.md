@@ -26,7 +26,7 @@ MSBUILD="C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\B
 - **CMake**（跨 IDE 兜底，多目标）：
   ```bash
   "$CMAKE" -S . -B build
-  "$CMAKE" --build build --config Release --target lesson2_base   # 或 hw2 / hw2_answer
+  "$CMAKE" --build build --config Release --target lesson3_base   # 或 hw3 / hw3_answer
   # 产物 build/Release/<target>.exe
   ```
 - **VS 原生工程**（仅构建 lesson1_base）：
@@ -35,6 +35,7 @@ MSBUILD="C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\B
   # 产物 x64/Release/Robot Framework.exe
   ```
 - 目标约定：`lessonN_base`（课堂框架）、`hwN`（作业 TODO 版）、`hwN_answer`（答案）。**作业目标仅存在于 CMake**——VS 原生工程是单 exe，容纳不下多个 `main()`。
+- 经典 C 字符串函数（`strncpy`/`sscanf` 等）在 MSVC 下会触发 C4996，已统一加 `_CRT_SECURE_NO_WARNINGS`（CMakeLists + .vcxproj 四处），**不要移除**。
 - 新增 `.c/.h` 时：框架文件同步 `CMakeLists.txt` + `.vcxproj` + `.vcxproj.filters`；作业文件只进 `CMakeLists.txt`。
 - 停止：主循环（Phase 1 起）为 `while(1)`，`Ctrl+C` 退出。
 - 无自动化测试；通过控制台输入命令观察日志验证（如 `chassis set 0.5 0 0`、`gimbal lost`、`shooter fire`、`estop`）。
@@ -63,7 +64,7 @@ init all modules → while(1) {
 
 核心机制：
 - **模块注册表**：`module_t { name, init, update }`；新增模块 = 写 init/update + 数组加一行。
-- **事件总线**：模块间唯一通信枢纽；命令解析只发布事件，不直接调业务模块。
+- **事件总线**：模块间唯一通信枢纽；命令解析只发布事件，不直接调业务模块。分发用**函数指针订阅/发布**（`event_subscribe`/`event_publish`，单例 `event_bus_t`），不硬编码 switch。
 - **状态机**：app 层模块内部用 `static` 状态；基于时间的状态用周期计数递减，禁止 sleep。
   - 云台四态 `GIMBAL_IDLE/TRACKING/LOST/RETURNING`；炮塔三态 `SHOOTER_IDLE/COOLING/JAM_PROTECT`。
 
@@ -74,7 +75,7 @@ init all modules → while(1) {
 - `docs/` — 策划案（总纲）+ 六课教案（第一～第六节课，逐提交细节以此为准）
 
 ## 当前阶段
-**Phase 3：第 3 课 — 命令解析与事件总线**（command / event + hw3）。
+**Phase 4：第 4 课 — 事件驱动底盘与云台状态机**（chassis / gimbal 状态机 + hw4）。
 
 ## 关键约定（速览）
 - C 风格（按 C11 书写），全英文标识符；`g_` 前缀全局变量，`EVENT_*` 事件，`<MODULE>_*` 状态。

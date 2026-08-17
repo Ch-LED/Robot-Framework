@@ -33,7 +33,7 @@
 - 产出：module_registry、heartbeat / hello 模块、hw2。
 - 完成标准：新增模块 = 写 init/update + 注册表加一行。
 
-### Phase 3: 第 3 课 — 命令解析与事件总线
+### Phase 3: 第 3 课 — 命令解析与事件总线  ✅ 完成（2026-08-17）
 - commit 8–10；覆盖：command 解析、event 队列、发布-订阅。
 - 产出：command、event、EVENT_LOG_MESSAGE / EVENT_SYSTEM_PING、hw3。
 - 完成标准：`system ping` → 日志打印 `pong`。
