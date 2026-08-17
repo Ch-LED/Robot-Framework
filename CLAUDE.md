@@ -15,19 +15,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Git**：以教案的 19 提交为教学主线，但基础设施阶段可多提交；提交小而聚焦，重要提交打 tag。
 
 ## 构建 / 运行命令
-> 代码尚未实现，以下命令在 Phase 0 落地后生效。
 
-- CMake 配置与构建：
+> `cmake` 与 `msbuild` 不在 PATH，需用 VS2026 绝对路径（先设变量）：
+
+```bash
+CMAKE="C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
+MSBUILD="C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe"
+```
+
+- **CMake**（跨 IDE 兜底，供不用 VS 的同学）：
   ```bash
-  cmake -S . -B build
-  cmake --build build --target lesson1_base   # 或 hw1 / hw1_answer / lessonN_base / hwN
+  "$CMAKE" -S . -B build
+  "$CMAKE" --build build --config Release        # 产物 build/Release/robot_framework.exe
   ```
-- 运行（控制台）：
+- **VS 原生工程**：
   ```bash
-  ./build/lesson1_base        # Windows 下按 CMake 生成器，实际 exe 位于 build/Debug/ 等子目录
+  "$MSBUILD" "Robot Framework.slnx" -p:Configuration=Release -p:Platform=x64 -m
+  # 产物 x64/Release/Robot Framework.exe
   ```
-- VS 原生：打开 `Robot Framework.slnx`，选择目标编译运行。
-- 停止：主循环为 `while(1)`，`Ctrl+C` 退出。
+- 新增 `.c/.h` 时需同步三处：`CMakeLists.txt`、`.vcxproj`、`.vcxproj.filters`。
+- 停止：主循环（Phase 1 起）为 `while(1)`，`Ctrl+C` 退出。
 - 无自动化测试；通过控制台输入命令观察日志验证（如 `chassis set 0.5 0 0`、`gimbal lost`、`shooter fire`、`estop`）。
 
 ## 架构大图
@@ -65,7 +72,7 @@ init all modules → while(1) {
 - `docs/` — 策划案（总纲）+ 六课教案（第一～第六节课，逐提交细节以此为准）
 
 ## 当前阶段
-**Phase 0：文档体系 + 工程骨架**（尚未开始编码）。
+**Phase 1：第 1 课 — 从零到"会跑会改"**（日志 / 配置 / 主循环 + hw1）。
 
 ## 关键约定（速览）
 - C 风格（按 C11 书写），全英文标识符；`g_` 前缀全局变量，`EVENT_*` 事件，`<MODULE>_*` 状态。
