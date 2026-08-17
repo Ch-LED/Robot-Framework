@@ -155,6 +155,7 @@
     <ClCompile Include="..\src\core\event.c" />
     <ClCompile Include="..\src\app\heartbeat_module.c" />
     <ClCompile Include="..\src\app\chassis_app.c" />
+    <ClCompile Include="..\src\app\gimbal_app.c" />
     <ClCompile Include="..\src\app\hello_module.c" />
     <ClCompile Include="..\src\utils\log.c" />
     <ClCompile Include="..\src\config\config.c" />
@@ -166,6 +167,7 @@
     <ClInclude Include="..\src\core\event.h" />
     <ClInclude Include="..\src\app\heartbeat_module.h" />
     <ClInclude Include="..\src\app\chassis_app.h" />
+    <ClInclude Include="..\src\app\gimbal_app.h" />
     <ClInclude Include="..\src\app\hello_module.h" />
     <ClInclude Include="..\src\utils\log.h" />
     <ClInclude Include="..\src\config\config.h" />

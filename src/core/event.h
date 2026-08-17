@@ -6,6 +6,9 @@ typedef enum {
     EVENT_LOG_MESSAGE,
     EVENT_SYSTEM_PING,
     EVENT_CHASSIS_SET_TWIST,
+    EVENT_GIMBAL_TARGET_FOUND,
+    EVENT_GIMBAL_TARGET_LOST,
+    EVENT_GIMBAL_RETURN_DONE,
 } event_type_t;
 
 typedef struct {

@@ -1,0 +1,59 @@
+#include "utils/log.h"
+#include "core/event.h"
+#include "gimbal_app.h"
+
+typedef enum {
+    GIMBAL_IDLE = 0,
+    GIMBAL_TRACKING,
+    GIMBAL_LOST,
+    GIMBAL_RETURNING,
+} gimbal_state_t;
+
+static gimbal_state_t current_state = GIMBAL_IDLE;
+
+static void handle_target_found(event_t *evt) {
+    if (current_state != GIMBAL_TRACKING) {
+        current_state = GIMBAL_TRACKING;
+        log_info("gimbal -> TRACKING");
+    }
+}
+
+static void handle_target_lost(event_t *evt) {
+    if (current_state == GIMBAL_TRACKING) {
+        current_state = GIMBAL_LOST;
+        log_info("gimbal -> LOST");
+    }
+}
+
+static void handle_return_done(event_t *evt) {
+    if (current_state == GIMBAL_RETURNING) {
+        current_state = GIMBAL_IDLE;
+        log_info("gimbal -> IDLE");
+    }
+}
+
+int gimbal_init(void) {
+    event_subscribe(EVENT_GIMBAL_TARGET_FOUND, handle_target_found);
+    event_subscribe(EVENT_GIMBAL_TARGET_LOST, handle_target_lost);
+    event_subscribe(EVENT_GIMBAL_RETURN_DONE, handle_return_done);
+    return 0;
+}
+
+void gimbal_update(void) {
+    switch (current_state) {
+    case GIMBAL_LOST:
+        log_info("target lost, returning to center");
+        current_state = GIMBAL_RETURNING;
+        {
+            event_t evt = {0};
+            evt.type = EVENT_GIMBAL_RETURN_DONE;
+            event_publish(&evt);
+        }
+        break;
+    case GIMBAL_RETURNING:
+        log_info("returning to center");
+        break;
+    default:
+        break;
+    }
+}

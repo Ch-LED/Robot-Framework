@@ -28,5 +28,13 @@ void command_poll(void) {
         evt.vy = vy;
         evt.wz = wz;
         event_publish(&evt);
+    } else if (strcmp(line, "gimbal found") == 0) {
+        event_t evt = {0};
+        evt.type = EVENT_GIMBAL_TARGET_FOUND;
+        event_publish(&evt);
+    } else if (strcmp(line, "gimbal lost") == 0) {
+        event_t evt = {0};
+        evt.type = EVENT_GIMBAL_TARGET_LOST;
+        event_publish(&evt);
     }
 }

@@ -11,6 +11,7 @@ add_executable(lesson4_base
     src/app/heartbeat_module.c
     src/app/hello_module.c
     src/app/chassis_app.c
+    src/app/gimbal_app.c
     src/utils/log.c
     src/config/config.c
 )
