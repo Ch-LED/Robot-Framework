@@ -36,5 +36,9 @@ void command_poll(void) {
         event_t evt = {0};
         evt.type = EVENT_GIMBAL_TARGET_LOST;
         event_publish(&evt);
+    } else if (strcmp(line, "shooter fire") == 0) {
+        event_t evt = {0};
+        evt.type = EVENT_SHOOTER_FIRE;
+        event_publish(&evt);
     }
 }

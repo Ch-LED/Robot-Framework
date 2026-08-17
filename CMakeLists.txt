@@ -3,7 +3,7 @@ project(RobotFramework LANGUAGES C CXX)
 
 add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
 
-add_executable(lesson4_base
+add_executable(lesson5_base
     src/main.c
     src/core/module_registry.c
     src/core/command.c
@@ -12,12 +12,13 @@ add_executable(lesson4_base
     src/app/hello_module.c
     src/app/chassis_app.c
     src/app/gimbal_app.c
+    src/app/shooter_app.c
     src/hw/chassis_hw.c
     src/hw/gimbal_hw.c
     src/utils/log.c
     src/config/config.c
 )
-target_include_directories(lesson4_base PRIVATE src)
+target_include_directories(lesson5_base PRIVATE src)
 
 add_executable(hw3
     src/homework/homework_3.c

@@ -148,7 +148,7 @@
   </ItemDefinitionGroup>
 
   <ItemGroup>
-    <!-- Native VS project builds lesson4_base only; homework targets (hw4/hw4_answer) are CMake-only. -->
+    <!-- Native VS project builds lesson5_base only; homework targets (hw4/hw4_answer) are CMake-only. -->
     <ClCompile Include="..\src\main.c" />
     <ClCompile Include="..\src\core\module_registry.c" />
     <ClCompile Include="..\src\core\command.c" />
@@ -156,6 +156,7 @@
     <ClCompile Include="..\src\app\heartbeat_module.c" />
     <ClCompile Include="..\src\app\chassis_app.c" />
     <ClCompile Include="..\src\app\gimbal_app.c" />
+    <ClCompile Include="..\src\app\shooter_app.c" />
     <ClCompile Include="..\src\hw\chassis_hw.c" />
     <ClCompile Include="..\src\hw\gimbal_hw.c" />
     <ClCompile Include="..\src\app\hello_module.c" />
@@ -170,6 +171,7 @@
     <ClInclude Include="..\src\app\heartbeat_module.h" />
     <ClInclude Include="..\src\app\chassis_app.h" />
     <ClInclude Include="..\src\app\gimbal_app.h" />
+    <ClInclude Include="..\src\app\shooter_app.h" />
     <ClInclude Include="..\src\hw\chassis_hw.h" />
     <ClInclude Include="..\src\hw\gimbal_hw.h" />
     <ClInclude Include="..\src\app\hello_module.h" />

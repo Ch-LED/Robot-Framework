@@ -1,0 +1,42 @@
+#include "utils/log.h"
+#include "core/event.h"
+#include "shooter_app.h"
+
+typedef enum {
+    SHOOTER_IDLE = 0,
+    SHOOTER_COOLING,
+} shooter_state_t;
+
+static shooter_state_t current_state = SHOOTER_IDLE;
+static int cooldown_remaining = 0;
+
+static void handle_fire(event_t *evt) {
+    if (current_state == SHOOTER_IDLE) {
+        current_state = SHOOTER_COOLING;
+        cooldown_remaining = 10;
+        log_info("shooter fire, cooling");
+    } else {
+        log_info("shooter busy, ignore fire");
+    }
+}
+
+int shooter_init(void) {
+    event_subscribe(EVENT_SHOOTER_FIRE, handle_fire);
+    return 0;
+}
+
+void shooter_update(void) {
+    switch (current_state) {
+    case SHOOTER_COOLING:
+        cooldown_remaining--;
+        if (cooldown_remaining <= 0) {
+            current_state = SHOOTER_IDLE;
+            log_info("shooter cooldown done");
+        } else {
+            log_info("shooter cooldown remaining: %d", cooldown_remaining);
+        }
+        break;
+    default:
+        break;
+    }
+}
