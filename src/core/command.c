@@ -40,5 +40,13 @@ void command_poll(void) {
         event_t evt = {0};
         evt.type = EVENT_SHOOTER_FIRE;
         event_publish(&evt);
+    } else if (strcmp(line, "shooter jam") == 0) {
+        event_t evt = {0};
+        evt.type = EVENT_SHOOTER_JAM;
+        event_publish(&evt);
+    } else if (strcmp(line, "shooter clear") == 0) {
+        event_t evt = {0};
+        evt.type = EVENT_SHOOTER_CLEAR;
+        event_publish(&evt);
     }
 }

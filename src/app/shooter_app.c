@@ -5,6 +5,7 @@
 typedef enum {
     SHOOTER_IDLE = 0,
     SHOOTER_COOLING,
+    SHOOTER_JAM_PROTECT,
 } shooter_state_t;
 
 static shooter_state_t current_state = SHOOTER_IDLE;
@@ -20,8 +21,25 @@ static void handle_fire(event_t *evt) {
     }
 }
 
+static void handle_jam(event_t *evt) {
+    if (current_state != SHOOTER_JAM_PROTECT) {
+        current_state = SHOOTER_JAM_PROTECT;
+        cooldown_remaining = 0;
+        log_info("shooter jam, protect");
+    }
+}
+
+static void handle_clear(event_t *evt) {
+    if (current_state == SHOOTER_JAM_PROTECT) {
+        current_state = SHOOTER_IDLE;
+        log_info("shooter clear, idle");
+    }
+}
+
 int shooter_init(void) {
     event_subscribe(EVENT_SHOOTER_FIRE, handle_fire);
+    event_subscribe(EVENT_SHOOTER_JAM, handle_jam);
+    event_subscribe(EVENT_SHOOTER_CLEAR, handle_clear);
     return 0;
 }
 
@@ -35,6 +53,9 @@ void shooter_update(void) {
         } else {
             log_info("shooter cooldown remaining: %d", cooldown_remaining);
         }
+        break;
+    case SHOOTER_JAM_PROTECT:
+        // stays protected until EVENT_SHOOTER_CLEAR
         break;
     default:
         break;

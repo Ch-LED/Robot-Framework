@@ -10,6 +10,8 @@ typedef enum {
     EVENT_GIMBAL_TARGET_LOST,
     EVENT_GIMBAL_RETURN_DONE,
     EVENT_SHOOTER_FIRE,
+    EVENT_SHOOTER_JAM,
+    EVENT_SHOOTER_CLEAR,
 } event_type_t;
 
 typedef struct {
