@@ -15,20 +15,16 @@ add_executable(lesson3_base
 )
 target_include_directories(lesson3_base PRIVATE src)
 
-add_executable(hw2
-    src/homework/homework_2.c
-    src/homework/homework_module.c
-    src/app/heartbeat_module.c
+add_executable(hw3
+    src/homework/homework_3.c
     src/utils/log.c
-    src/config/config.c
+    src/core/event.c
 )
-target_include_directories(hw2 PRIVATE src)
+target_include_directories(hw3 PRIVATE src)
 
-add_executable(hw2_answer
-    src/homework/homework_2_answer.c
-    src/homework/homework_module_answer.c
-    src/app/heartbeat_module.c
+add_executable(hw3_answer
+    src/homework/homework_3_answer.c
     src/utils/log.c
-    src/config/config.c
+    src/core/event.c
 )
-target_include_directories(hw2_answer PRIVATE src)
+target_include_directories(hw3_answer PRIVATE src)
