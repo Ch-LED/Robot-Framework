@@ -16,5 +16,9 @@ void command_poll(void) {
         evt.type = EVENT_LOG_MESSAGE;
         strncpy(evt.data, line + 4, sizeof(evt.data) - 1);
         event_publish(&evt);
+    } else if (strcmp(line, "system ping") == 0) {
+        event_t evt = {0};
+        evt.type = EVENT_SYSTEM_PING;
+        event_publish(&evt);
     }
 }

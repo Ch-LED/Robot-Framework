@@ -26,6 +26,9 @@ void log_handle_event(event_t *evt) {
     case EVENT_LOG_MESSAGE:
         log_info("%s", evt->data);
         break;
+    case EVENT_SYSTEM_PING:
+        log_info("pong");
+        break;
     default:
         break;
     }

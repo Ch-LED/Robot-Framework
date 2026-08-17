@@ -4,6 +4,7 @@
 typedef enum {
     EVENT_NONE,
     EVENT_LOG_MESSAGE,
+    EVENT_SYSTEM_PING,
 } event_type_t;
 
 typedef struct {

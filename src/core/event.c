@@ -26,6 +26,7 @@ void event_process(void) {
 
         switch (evt.type) {
         case EVENT_LOG_MESSAGE:
+        case EVENT_SYSTEM_PING:
             log_handle_event(&evt);
             break;
         default:
