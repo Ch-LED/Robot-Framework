@@ -33,10 +33,21 @@ static void handle_return_done(event_t *evt) {
     }
 }
 
+static void handle_estop(event_t *evt) {
+    if (current_state != GIMBAL_IDLE && current_state != GIMBAL_RETURNING) {
+        current_state = GIMBAL_RETURNING;
+        log_info("gimbal estop, returning");
+        event_t done = {0};
+        done.type = EVENT_GIMBAL_RETURN_DONE;
+        event_publish(&done);
+    }
+}
+
 int gimbal_init(void) {
     event_subscribe(EVENT_GIMBAL_TARGET_FOUND, handle_target_found);
     event_subscribe(EVENT_GIMBAL_TARGET_LOST, handle_target_lost);
     event_subscribe(EVENT_GIMBAL_RETURN_DONE, handle_return_done);
+    event_subscribe(EVENT_ESTOP, handle_estop);
     return 0;
 }
 

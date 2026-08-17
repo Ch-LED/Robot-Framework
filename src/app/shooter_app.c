@@ -36,10 +36,17 @@ static void handle_clear(event_t *evt) {
     }
 }
 
+static void handle_estop(event_t *evt) {
+    current_state = SHOOTER_IDLE;
+    cooldown_remaining = 0;
+    log_info("shooter estop, idle");
+}
+
 int shooter_init(void) {
     event_subscribe(EVENT_SHOOTER_FIRE, handle_fire);
     event_subscribe(EVENT_SHOOTER_JAM, handle_jam);
     event_subscribe(EVENT_SHOOTER_CLEAR, handle_clear);
+    event_subscribe(EVENT_ESTOP, handle_estop);
     return 0;
 }
 

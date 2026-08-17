@@ -48,5 +48,9 @@ void command_poll(void) {
         event_t evt = {0};
         evt.type = EVENT_SHOOTER_CLEAR;
         event_publish(&evt);
+    } else if (strcmp(line, "estop") == 0) {
+        event_t evt = {0};
+        evt.type = EVENT_ESTOP;
+        event_publish(&evt);
     }
 }

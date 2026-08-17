@@ -13,6 +13,7 @@ typedef enum {
     EVENT_SHOOTER_FIRE,
     EVENT_SHOOTER_JAM,
     EVENT_SHOOTER_CLEAR,
+    EVENT_ESTOP,
 } event_type_t;
 
 typedef struct {
