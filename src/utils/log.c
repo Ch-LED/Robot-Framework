@@ -21,15 +21,15 @@ void log_error(const char *fmt, ...) {
     va_end(args);
 }
 
-void log_handle_event(event_t *evt) {
-    switch (evt->type) {
-    case EVENT_LOG_MESSAGE:
-        log_info("%s", evt->data);
-        break;
-    case EVENT_SYSTEM_PING:
-        log_info("pong");
-        break;
-    default:
-        break;
-    }
+static void handle_log_message(event_t *evt) {
+    log_info("%s", evt->data);
+}
+
+static void handle_system_ping(event_t *evt) {
+    log_info("pong");
+}
+
+void log_init(void) {
+    event_subscribe(EVENT_LOG_MESSAGE, handle_log_message);
+    event_subscribe(EVENT_SYSTEM_PING, handle_system_ping);
 }

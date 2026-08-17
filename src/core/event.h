@@ -12,6 +12,9 @@ typedef struct {
     char data[64];
 } event_t;
 
+typedef void (*event_handler_t)(event_t *evt);
+
+void event_subscribe(event_type_t type, event_handler_t handler);
 void event_publish(event_t *evt);
 void event_process(void);
 

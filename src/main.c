@@ -15,6 +15,8 @@
 int main(void) {
     log_info("%s", g_config.robot_name);
 
+    log_init();
+
     if (module_init_all() != 0) {
         return -1;
     }
