@@ -1,15 +1,16 @@
 cmake_minimum_required(VERSION 3.15)
 project(RobotFramework LANGUAGES C CXX)
 
-add_executable(lesson2_base
+add_executable(lesson3_base
     src/main.c
     src/core/module_registry.c
+    src/core/command.c
     src/app/heartbeat_module.c
     src/app/hello_module.c
     src/utils/log.c
     src/config/config.c
 )
-target_include_directories(lesson2_base PRIVATE src)
+target_include_directories(lesson3_base PRIVATE src)
 
 add_executable(hw2
     src/homework/homework_2.c

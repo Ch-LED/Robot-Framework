@@ -1,6 +1,7 @@
 #include "utils/log.h"
 #include "config/config.h"
 #include "core/module_registry.h"
+#include "core/command.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -18,6 +19,7 @@ int main(void) {
     }
 
     while (1) {
+        command_poll();
         module_update_all();
         sleep_ms(g_config.tick_interval_ms);
     }
