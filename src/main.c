@@ -2,6 +2,7 @@
 #include "config.h"
 #include "module.h"
 #include "heartbeat_module.h"
+#include "hello_module.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -13,6 +14,7 @@
 
 module_t modules[] = {
     { "heartbeat", heartbeat_init, heartbeat_update },
+    { "hello", hello_init, hello_update },
 };
 int module_count = sizeof(modules) / sizeof(modules[0]);
 

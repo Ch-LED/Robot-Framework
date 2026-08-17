@@ -149,12 +149,14 @@
     <ClCompile Include="..\src\log.c" />
     <ClCompile Include="..\src\config.c" />
     <ClCompile Include="..\src\heartbeat_module.c" />
+    <ClCompile Include="..\src\hello_module.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\src\log.h" />
     <ClInclude Include="..\src\config.h" />
     <ClInclude Include="..\src\module.h" />
     <ClInclude Include="..\src\heartbeat_module.h" />
+    <ClInclude Include="..\src\hello_module.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
