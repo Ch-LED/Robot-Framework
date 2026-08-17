@@ -23,7 +23,7 @@
 - 输出：CMakeLists.txt（多目标）、VS 工程、目录分层（app/hw/config/utils/core）、空主循环、git 仓库初始化。
 - 完成标准：CMake 与 VS 均能编译运行，打印 `[INFO]` 日志。
 
-### Phase 1: 第 1 课 — 从零到"会跑会改"
+### Phase 1: 第 1 课 — 从零到"会跑会改"  ✅ 完成（2026-08-17）
 - 对应教案 commit 1–4；覆盖：工程骨架 / 日志 / 配置 / 主循环。
 - 产出：log、config（robot_name / tick_interval_ms）、主循环、hw1。
 - 完成标准：改 robot_name / tick_interval_ms 能观察到变化。

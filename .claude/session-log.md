@@ -22,3 +22,15 @@
   - 不强制编译器 C11，按 C11 风格书写，后续可引入 C++ 特性。
   - CMake 定位为跨 IDE 兜底。
 - 下一步: Phase 1 —— 第1课 从零到"会跑会改"（日志 / 配置 / 主循环 + hw1）。
+
+## 2026-08-17 Session 1（续）— Phase 1 完成
+- 完成内容:
+  - 第1课四提交：日志模块（log_info/log_error + [INFO]/[ERROR] 前缀）→ 非阻塞主循环（while(1)+tick+sleep_ms）→ 配置模块（robot_config_t + g_config）。
+  - 作业 hw1（TODO 版）/ hw1_answer（答案版），自包含于 src/homework/。
+  - CMake 三目标（lesson1_base / hw1 / hw1_answer）；.vcxproj 只构建 lesson1_base。
+  - 双通道编译验证通过（CMake + MSBuild）。
+- 遇到的问题: VS 原生工程是单 exe，无法容纳多个 main()，故作业目标仅放 CMake。
+- 决策记录:
+  - 作业组织：自包含作业文件（homework_1.c 自带 main + 配置，学生只改一个文件，框架 main.c/config.c 不动）。
+  - 提交信息用中文（匹配教案 git log 展示），type 前缀（feat/init）。
+- 下一步: Phase 2 —— 第2课 模块注册表与框架骨架（module_t / 注册表 / 分层目录 + hw2）。

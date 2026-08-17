@@ -23,17 +23,19 @@ CMAKE="C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonE
 MSBUILD="C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe"
 ```
 
-- **CMake**（跨 IDE 兜底，供不用 VS 的同学）：
+- **CMake**（跨 IDE 兜底，多目标）：
   ```bash
   "$CMAKE" -S . -B build
-  "$CMAKE" --build build --config Release        # 产物 build/Release/robot_framework.exe
+  "$CMAKE" --build build --config Release --target lesson1_base   # 或 hw1 / hw1_answer
+  # 产物 build/Release/<target>.exe
   ```
-- **VS 原生工程**：
+- **VS 原生工程**（仅构建 lesson1_base）：
   ```bash
   "$MSBUILD" "Robot Framework.slnx" -p:Configuration=Release -p:Platform=x64 -m
   # 产物 x64/Release/Robot Framework.exe
   ```
-- 新增 `.c/.h` 时需同步三处：`CMakeLists.txt`、`.vcxproj`、`.vcxproj.filters`。
+- 目标约定：`lessonN_base`（课堂框架）、`hwN`（作业 TODO 版）、`hwN_answer`（答案）。**作业目标仅存在于 CMake**——VS 原生工程是单 exe，容纳不下多个 `main()`。
+- 新增 `.c/.h` 时：框架文件同步 `CMakeLists.txt` + `.vcxproj` + `.vcxproj.filters`；作业文件只进 `CMakeLists.txt`。
 - 停止：主循环（Phase 1 起）为 `while(1)`，`Ctrl+C` 退出。
 - 无自动化测试；通过控制台输入命令观察日志验证（如 `chassis set 0.5 0 0`、`gimbal lost`、`shooter fire`、`estop`）。
 
@@ -72,7 +74,7 @@ init all modules → while(1) {
 - `docs/` — 策划案（总纲）+ 六课教案（第一～第六节课，逐提交细节以此为准）
 
 ## 当前阶段
-**Phase 1：第 1 课 — 从零到"会跑会改"**（日志 / 配置 / 主循环 + hw1）。
+**Phase 2：第 2 课 — 模块注册表与框架骨架**（module_t / 注册表 / 分层目录 + hw2）。
 
 ## 关键约定（速览）
 - C 风格（按 C11 书写），全英文标识符；`g_` 前缀全局变量，`EVENT_*` 事件，`<MODULE>_*` 状态。
