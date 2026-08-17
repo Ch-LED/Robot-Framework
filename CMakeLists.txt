@@ -13,6 +13,7 @@ add_executable(lesson5_base
     src/app/chassis_app.c
     src/app/gimbal_app.c
     src/app/shooter_app.c
+    src/app/led_indicator_module.c
     src/hw/chassis_hw.c
     src/hw/gimbal_hw.c
     src/utils/log.c
