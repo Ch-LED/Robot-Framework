@@ -148,7 +148,7 @@
   </ItemDefinitionGroup>
 
   <ItemGroup>
-    <!-- Native VS project builds lesson6_base only; homework targets (hw6/hw6_answer) are CMake-only. -->
+    <!-- Native VS project builds lesson6_base only; homework targets (hw3/hw3_answer + hw6/hw6_answer) are CMake-only. -->
     <ClCompile Include="..\src\main.c" />
     <ClCompile Include="..\src\core\module_registry.c" />
     <ClCompile Include="..\src\core\command.c" />
