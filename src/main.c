@@ -1,6 +1,6 @@
-#include <stdio.h>
+#include "log.h"
 
 int main(void) {
-    printf("Robot Framework skeleton booting...\n");
+    log_info("hello robot");
     return 0;
 }
