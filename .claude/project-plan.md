@@ -48,7 +48,7 @@
 - 产出：shooter、template_module、hw5。
 - 完成标准：`shooter fire/jam/clear` 正确转移，冷却不 sleep。
 
-### Phase 6: 第 6 课 — 调试与综合实战
+### Phase 6: 第 6 课 — 调试与综合实战  ✅ 完成（2026-08-17）
 - commit 17–19；覆盖：调试方法论、整车急停、数据流图。
 - 产出：EVENT_ESTOP、estop 命令、hw6、（可选）DirectX 可视化。
 - 完成标准：一条 `estop` 让底盘归零、云台回中、炮塔清冷却回 IDLE。

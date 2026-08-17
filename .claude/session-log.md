@@ -87,3 +87,15 @@
   - 模板更新支持可选事件订阅（event_subscribe）。
   - LED 演示模块展示一对多广播（chassis set 同时触发 chassis_hw + led_indicator）。
 - 下一步: Phase 6 —— 第6课 调试与综合实战（estop 整车急停 + 调试 + hw6）。
+
+## 2026-08-17 Session 1（续）— Phase 6 完成（全部六课完成）
+- 完成内容:
+  - 第6课四提交：整车急停（EVENT_ESTOP + estop 命令 + 底盘/云台/炮塔各自响应）→ 植入调试 bug → 修复 + 速查卡 → 作业 hw6。
+  - 新增 docs/框架速查卡.md（目录结构/常见操作/事件/命令/调试三步法）。
+  - 作业 hw6/hw6_answer（底盘限速）。
+  - 双通道编译验证通过。
+- 决策记录:
+  - estop 是"一对多广播"的最终演示：一个事件触发三个模块独立处理。
+  - 调试 bug 用 git 提交（debug 提交 + fix 提交）作为教学素材。
+  - 作业循环：无延迟事件的用 break-on-EOF，有延迟事件的用 while(1)+sleep。
+- 项目状态: 六课框架 + 作业全部交付完成。
