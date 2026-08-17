@@ -14,6 +14,9 @@
     <ClCompile Include="..\src\core\command.c">
       <Filter>core</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\core\event.c">
+      <Filter>core</Filter>
+    </ClCompile>
     <ClCompile Include="..\src\app\heartbeat_module.c">
       <Filter>app</Filter>
     </ClCompile>
@@ -35,6 +38,9 @@
       <Filter>core</Filter>
     </ClInclude>
     <ClInclude Include="..\src\core\command.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\core\event.h">
       <Filter>core</Filter>
     </ClInclude>
     <ClInclude Include="..\src\app\heartbeat_module.h">

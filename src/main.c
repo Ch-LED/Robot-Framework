@@ -2,6 +2,7 @@
 #include "config/config.h"
 #include "core/module_registry.h"
 #include "core/command.h"
+#include "core/event.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -20,6 +21,7 @@ int main(void) {
 
     while (1) {
         command_poll();
+        event_process();
         module_update_all();
         sleep_ms(g_config.tick_interval_ms);
     }

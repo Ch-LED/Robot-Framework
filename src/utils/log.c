@@ -20,3 +20,13 @@ void log_error(const char *fmt, ...) {
     printf("\n");
     va_end(args);
 }
+
+void log_handle_event(event_t *evt) {
+    switch (evt->type) {
+    case EVENT_LOG_MESSAGE:
+        log_info("%s", evt->data);
+        break;
+    default:
+        break;
+    }
+}
