@@ -35,16 +35,16 @@ add_executable(hw3_answer
 )
 target_include_directories(hw3_answer PRIVATE src)
 
-add_executable(hw5
-    src/homework/homework_5.c
+add_executable(hw6
+    src/homework/homework_6.c
     src/utils/log.c
     src/core/event.c
 )
-target_include_directories(hw5 PRIVATE src)
+target_include_directories(hw6 PRIVATE src)
 
-add_executable(hw5_answer
-    src/homework/homework_5_answer.c
+add_executable(hw6_answer
+    src/homework/homework_6_answer.c
     src/utils/log.c
     src/core/event.c
 )
-target_include_directories(hw5_answer PRIVATE src)
+target_include_directories(hw6_answer PRIVATE src)
