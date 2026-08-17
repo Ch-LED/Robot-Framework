@@ -75,3 +75,15 @@
   - 分层：app 管业务（状态机/订阅）、hw 管硬件（模拟电机）、config 管参数（MAX_SPEED 钳制）。
   - 作业循环用 while(1)+sleep（非 EOF break），保证 update 发布的 RETURN_DONE 能被下一轮 event_process 处理。
 - 下一步: Phase 5 —— 第5课 炮塔状态机与新增模块实战（shooter 状态机 + 模块模板 + hw5）。
+
+## 2026-08-17 Session 1（续）— Phase 5 完成
+- 完成内容:
+  - 第5课四提交：炮塔冷却状态机（IDLE/COOLING + cooldown_remaining 周期计数）→ 堵转保护（JAM_PROTECT + jam/clear）→ 模块模板更新 + LED 演示模块。
+  - event_t 新增 EVENT_SHOOTER_FIRE/JAM/CLEAR + EVENT_CHASSIS_STOP。
+  - 作业 hw5/hw5_answer（堵转保护自动恢复）。
+  - 双通道编译验证通过。
+- 决策记录:
+  - 炮塔是事件+时间混合状态机：冷却用主循环周期计数（非 sleep）。
+  - 模板更新支持可选事件订阅（event_subscribe）。
+  - LED 演示模块展示一对多广播（chassis set 同时触发 chassis_hw + led_indicator）。
+- 下一步: Phase 6 —— 第6课 调试与综合实战（estop 整车急停 + 调试 + hw6）。

@@ -43,7 +43,7 @@
 - 产出：chassis、gimbal、chassis_hw / gimbal_hw、hw4。
 - 完成标准：`gimbal found/lost` 走完 IDLE→TRACKING→LOST→RETURNING→IDLE。
 
-### Phase 5: 第 5 课 — 炮塔状态机与新增模块实战
+### Phase 5: 第 5 课 — 炮塔状态机与新增模块实战  ✅ 完成（2026-08-17）
 - commit 14–16；覆盖：时间驱动状态、堵转保护、模块模板。
 - 产出：shooter、template_module、hw5。
 - 完成标准：`shooter fire/jam/clear` 正确转移，冷却不 sleep。
