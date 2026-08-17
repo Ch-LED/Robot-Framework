@@ -34,3 +34,17 @@
   - 作业组织：自包含作业文件（homework_1.c 自带 main + 配置，学生只改一个文件，框架 main.c/config.c 不动）。
   - 提交信息用中文（匹配教案 git log 展示），type 前缀（feat/init）。
 - 下一步: Phase 2 —— 第2课 模块注册表与框架骨架（module_t / 注册表 / 分层目录 + hw2）。
+
+## 2026-08-17 Session 1（续）— Phase 2 完成
+- 完成内容:
+  - 第2课四提交：module_t 结构体 + heartbeat 模块 → hello 模块 → 抽取 module_registry + 分层目录（app/core/utils/config）+ 错误处理。
+  - 分层 include 用层级前缀（#include "utils/log.h"），src/ 加入 include path（CMake + .vcxproj 四处配置）。
+  - 模块模板 template_module.c/h（参考，不编译）；作业 hw2/hw2_answer（homework_module + 注册表数组）。
+  - CMake 目标随课改名：lesson1_base→lesson2_base、hw1→hw2；删除旧作业文件。
+  - 双通道编译验证通过。
+- 决策记录:
+  - 目标"当前课"约定：lessonN_base/hwN 随课推进改名，旧课靠 git 历史回溯。
+  - 分层 include 用层级前缀而非相对路径。
+  - 作业结构：homework_module.c（补 update）+ homework_2.c（补注册表行 + 补 init/update 遍历循环），复用框架 heartbeat 作基座；TODO 只标目标不亮答案。
+  - init 不自打日志，由 module_init_all 统一打 "init ok: %s"。
+- 下一步: Phase 3 —— 第3课 命令解析与事件总线（command / event + hw3）。

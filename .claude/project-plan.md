@@ -28,7 +28,7 @@
 - 产出：log、config（robot_name / tick_interval_ms）、主循环、hw1。
 - 完成标准：改 robot_name / tick_interval_ms 能观察到变化。
 
-### Phase 2: 第 2 课 — 模块注册表与框架骨架
+### Phase 2: 第 2 课 — 模块注册表与框架骨架  ✅ 完成（2026-08-17）
 - commit 5–7；覆盖：module_t、注册表、错误处理、分层目录。
 - 产出：module_registry、heartbeat / hello 模块、hw2。
 - 完成标准：新增模块 = 写 init/update + 注册表加一行。

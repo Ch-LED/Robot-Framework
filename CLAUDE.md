@@ -26,7 +26,7 @@ MSBUILD="C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\B
 - **CMake**（跨 IDE 兜底，多目标）：
   ```bash
   "$CMAKE" -S . -B build
-  "$CMAKE" --build build --config Release --target lesson1_base   # 或 hw1 / hw1_answer
+  "$CMAKE" --build build --config Release --target lesson2_base   # 或 hw2 / hw2_answer
   # 产物 build/Release/<target>.exe
   ```
 - **VS 原生工程**（仅构建 lesson1_base）：
@@ -74,7 +74,7 @@ init all modules → while(1) {
 - `docs/` — 策划案（总纲）+ 六课教案（第一～第六节课，逐提交细节以此为准）
 
 ## 当前阶段
-**Phase 2：第 2 课 — 模块注册表与框架骨架**（module_t / 注册表 / 分层目录 + hw2）。
+**Phase 3：第 3 课 — 命令解析与事件总线**（command / event + hw3）。
 
 ## 关键约定（速览）
 - C 风格（按 C11 书写），全英文标识符；`g_` 前缀全局变量，`EVENT_*` 事件，`<MODULE>_*` 状态。
