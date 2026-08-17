@@ -34,7 +34,7 @@ static void handle_return_done(event_t *evt) {
 }
 
 static void handle_estop(event_t *evt) {
-    if (current_state != GIMBAL_IDLE && current_state != GIMBAL_RETURNING) {
+    if (current_state == GIMBAL_IDLE) {
         current_state = GIMBAL_RETURNING;
         log_info("gimbal estop, returning");
         event_t done = {0};
