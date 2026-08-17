@@ -5,11 +5,15 @@ typedef enum {
     EVENT_NONE,
     EVENT_LOG_MESSAGE,
     EVENT_SYSTEM_PING,
+    EVENT_CHASSIS_SET_TWIST,
 } event_type_t;
 
 typedef struct {
     event_type_t type;
     char data[64];
+    float vx;
+    float vy;
+    float wz;
 } event_t;
 
 typedef void (*event_handler_t)(event_t *evt);

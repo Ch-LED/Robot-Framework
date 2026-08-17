@@ -3,10 +3,12 @@
 #include "utils/log.h"
 #include "app/heartbeat_module.h"
 #include "app/hello_module.h"
+#include "app/chassis_app.h"
 
 module_t modules[] = {
     { "heartbeat", heartbeat_init, heartbeat_update },
     { "hello", hello_init, hello_update },
+    { "chassis", chassis_init, chassis_update },
 };
 int module_count = sizeof(modules) / sizeof(modules[0]);
 

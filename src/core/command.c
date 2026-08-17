@@ -6,6 +6,7 @@
 
 void command_poll(void) {
     char line[128];
+    float vx, vy, wz;
     if (fgets(line, sizeof(line), stdin) == NULL) {
         return;
     }
@@ -19,6 +20,13 @@ void command_poll(void) {
     } else if (strcmp(line, "system ping") == 0) {
         event_t evt = {0};
         evt.type = EVENT_SYSTEM_PING;
+        event_publish(&evt);
+    } else if (sscanf(line, "chassis set %f %f %f", &vx, &vy, &wz) == 3) {
+        event_t evt = {0};
+        evt.type = EVENT_CHASSIS_SET_TWIST;
+        evt.vx = vx;
+        evt.vy = vy;
+        evt.wz = wz;
         event_publish(&evt);
     }
 }
