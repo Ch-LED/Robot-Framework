@@ -1,12 +1,18 @@
-#ifndef MODULE_REGISTRY_H
-#define MODULE_REGISTRY_H
+#pragma once
+
+#include <vector>
 
 #include "module.h"
 
-extern module_t modules[];
-extern int module_count;
+class ModuleRegistry {
+public:
+    static ModuleRegistry& instance();
 
-int module_init_all(void);
-void module_update_all(void);
+    void register_module(Module* m);
+    int init_all();
+    void update_all();
 
-#endif
+private:
+    ModuleRegistry() = default;
+    std::vector<Module*> modules_;
+};

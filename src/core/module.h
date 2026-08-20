@@ -1,10 +1,11 @@
-#ifndef MODULE_H
-#define MODULE_H
+#pragma once
 
-typedef struct {
-    const char *name;
-    int (*init)(void);
-    void (*update)(void);
-} module_t;
+class Module {
+public:
+    const char* name;
 
-#endif
+    Module(const char* n);
+    virtual ~Module() = default;
+    virtual int init() = 0;
+    virtual void update() = 0;
+};

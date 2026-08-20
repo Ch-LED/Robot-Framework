@@ -148,21 +148,21 @@
   </ItemDefinitionGroup>
 
   <ItemGroup>
-    <!-- Native VS project builds lesson6_base only; homework targets (hw3/hw3_answer + hw6/hw6_answer) are CMake-only. -->
-    <ClCompile Include="..\src\main.c" />
-    <ClCompile Include="..\src\core\module_registry.c" />
-    <ClCompile Include="..\src\core\command.c" />
-    <ClCompile Include="..\src\core\event.c" />
-    <ClCompile Include="..\src\app\heartbeat_module.c" />
-    <ClCompile Include="..\src\app\chassis_app.c" />
-    <ClCompile Include="..\src\app\gimbal_app.c" />
-    <ClCompile Include="..\src\app\shooter_app.c" />
-    <ClCompile Include="..\src\app\led_indicator_module.c" />
-    <ClCompile Include="..\src\hw\chassis_hw.c" />
-    <ClCompile Include="..\src\hw\gimbal_hw.c" />
-    <ClCompile Include="..\src\app\hello_module.c" />
-    <ClCompile Include="..\src\utils\log.c" />
-    <ClCompile Include="..\src\config\config.c" />
+    <!-- Native VS project builds the cpp_advanced target. -->
+    <ClCompile Include="..\src\main.cpp" />
+    <ClCompile Include="..\src\core\module_registry.cpp" />
+    <ClCompile Include="..\src\core\command.cpp" />
+    <ClCompile Include="..\src\core\event.cpp" />
+    <ClCompile Include="..\src\app\heartbeat_module.cpp" />
+    <ClCompile Include="..\src\app\chassis_module.cpp" />
+    <ClCompile Include="..\src\app\gimbal_module.cpp" />
+    <ClCompile Include="..\src\app\shooter_module.cpp" />
+    <ClCompile Include="..\src\app\led_indicator_module.cpp" />
+    <ClCompile Include="..\src\hw\chassis_hw.cpp" />
+    <ClCompile Include="..\src\hw\gimbal_hw.cpp" />
+    <ClCompile Include="..\src\app\hello_module.cpp" />
+    <ClCompile Include="..\src\utils\log.cpp" />
+    <ClCompile Include="..\src\config\robot_config.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\src\core\module.h" />
@@ -170,17 +170,15 @@
     <ClInclude Include="..\src\core\command.h" />
     <ClInclude Include="..\src\core\event.h" />
     <ClInclude Include="..\src\app\heartbeat_module.h" />
-    <ClInclude Include="..\src\app\chassis_app.h" />
-    <ClInclude Include="..\src\app\gimbal_app.h" />
-    <ClInclude Include="..\src\app\shooter_app.h" />
+    <ClInclude Include="..\src\app\chassis_module.h" />
+    <ClInclude Include="..\src\app\gimbal_module.h" />
+    <ClInclude Include="..\src\app\shooter_module.h" />
     <ClInclude Include="..\src\app\led_indicator_module.h" />
     <ClInclude Include="..\src\hw\chassis_hw.h" />
     <ClInclude Include="..\src\hw\gimbal_hw.h" />
     <ClInclude Include="..\src\app\hello_module.h" />
     <ClInclude Include="..\src\utils\log.h" />
-    <ClInclude Include="..\src\config\config.h" />
-    <ClInclude Include="..\src\config\chassis_config.h" />
-    <ClInclude Include="..\src\config\gimbal_config.h" />
+    <ClInclude Include="..\src\config\robot_config.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

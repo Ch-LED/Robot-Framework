@@ -8,44 +8,44 @@
     <Filter Include="config" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\src\main.c" />
-    <ClCompile Include="..\src\core\module_registry.c">
+    <ClCompile Include="..\src\main.cpp" />
+    <ClCompile Include="..\src\core\module_registry.cpp">
       <Filter>core</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\core\command.c">
+    <ClCompile Include="..\src\core\command.cpp">
       <Filter>core</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\core\event.c">
+    <ClCompile Include="..\src\core\event.cpp">
       <Filter>core</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\app\heartbeat_module.c">
+    <ClCompile Include="..\src\app\heartbeat_module.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\app\chassis_app.c">
+    <ClCompile Include="..\src\app\chassis_module.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\app\gimbal_app.c">
+    <ClCompile Include="..\src\app\gimbal_module.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\app\shooter_app.c">
+    <ClCompile Include="..\src\app\shooter_module.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\app\led_indicator_module.c">
+    <ClCompile Include="..\src\app\led_indicator_module.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\hw\chassis_hw.c">
+    <ClCompile Include="..\src\hw\chassis_hw.cpp">
       <Filter>hw</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\hw\gimbal_hw.c">
+    <ClCompile Include="..\src\hw\gimbal_hw.cpp">
       <Filter>hw</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\app\hello_module.c">
+    <ClCompile Include="..\src\app\hello_module.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\utils\log.c">
+    <ClCompile Include="..\src\utils\log.cpp">
       <Filter>utils</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\config\config.c">
+    <ClCompile Include="..\src\config\robot_config.cpp">
       <Filter>config</Filter>
     </ClCompile>
   </ItemGroup>
@@ -65,13 +65,13 @@
     <ClInclude Include="..\src\app\heartbeat_module.h">
       <Filter>app</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\app\chassis_app.h">
+    <ClInclude Include="..\src\app\chassis_module.h">
       <Filter>app</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\app\gimbal_app.h">
+    <ClInclude Include="..\src\app\gimbal_module.h">
       <Filter>app</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\app\shooter_app.h">
+    <ClInclude Include="..\src\app\shooter_module.h">
       <Filter>app</Filter>
     </ClInclude>
     <ClInclude Include="..\src\app\led_indicator_module.h">
@@ -89,13 +89,7 @@
     <ClInclude Include="..\src\utils\log.h">
       <Filter>utils</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\config\config.h">
-      <Filter>config</Filter>
-    </ClInclude>
-    <ClInclude Include="..\src\config\chassis_config.h">
-      <Filter>config</Filter>
-    </ClInclude>
-    <ClInclude Include="..\src\config\gimbal_config.h">
+    <ClInclude Include="..\src\config\robot_config.h">
       <Filter>config</Filter>
     </ClInclude>
   </ItemGroup>

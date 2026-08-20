@@ -1,7 +1,12 @@
-#ifndef LED_INDICATOR_MODULE_H
-#define LED_INDICATOR_MODULE_H
+#pragma once
 
-int led_indicator_init(void);
-void led_indicator_update(void);
+#include "core/module.h"
 
-#endif
+class LedIndicatorModule : public Module {
+public:
+    LedIndicatorModule();
+    int init() override;
+    void update() override;
+};
+
+extern LedIndicatorModule led_indicator_instance;

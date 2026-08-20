@@ -1,7 +1,12 @@
-#ifndef HELLO_MODULE_H
-#define HELLO_MODULE_H
+#pragma once
 
-int hello_init(void);
-void hello_update(void);
+#include "core/module.h"
 
-#endif
+class HelloModule : public Module {
+public:
+    HelloModule();
+    int init() override;
+    void update() override;
+};
+
+extern HelloModule hello_instance;

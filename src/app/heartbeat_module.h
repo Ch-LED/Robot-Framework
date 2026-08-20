@@ -1,7 +1,12 @@
-#ifndef HEARTBEAT_MODULE_H
-#define HEARTBEAT_MODULE_H
+#pragma once
 
-int heartbeat_init(void);
-void heartbeat_update(void);
+#include "core/module.h"
 
-#endif
+class HeartbeatModule : public Module {
+public:
+    HeartbeatModule();
+    int init() override;
+    void update() override;
+};
+
+extern HeartbeatModule heartbeat_instance;
