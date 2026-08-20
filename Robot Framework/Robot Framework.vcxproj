@@ -182,6 +182,7 @@
     <ClInclude Include="..\src\hw\gimbal_hw.h" />
     <ClInclude Include="..\src\app\hello_module.h" />
     <ClInclude Include="..\src\utils\log.h" />
+    <ClInclude Include="..\src\utils\scoped_timer.h" />
     <ClInclude Include="..\src\config\robot_config.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

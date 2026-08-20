@@ -101,6 +101,9 @@
     <ClInclude Include="..\src\utils\log.h">
       <Filter>utils</Filter>
     </ClInclude>
+    <ClInclude Include="..\src\utils\scoped_timer.h">
+      <Filter>utils</Filter>
+    </ClInclude>
     <ClInclude Include="..\src\config\robot_config.h">
       <Filter>config</Filter>
     </ClInclude>
