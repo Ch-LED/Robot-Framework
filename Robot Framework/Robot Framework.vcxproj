@@ -155,6 +155,7 @@
     <ClCompile Include="..\src\app\heartbeat_module.cpp" />
     <ClCompile Include="..\src\app\chassis_module.cpp" />
     <ClCompile Include="..\src\app\gimbal_module.cpp" />
+    <ClCompile Include="..\src\app\gimbal_states.cpp" />
     <ClCompile Include="..\src\app\shooter_module.cpp" />
     <ClCompile Include="..\src\app\led_indicator_module.cpp" />
     <ClCompile Include="..\src\hw\chassis_hw.cpp" />
@@ -172,6 +173,7 @@
     <ClInclude Include="..\src\app\heartbeat_module.h" />
     <ClInclude Include="..\src\app\chassis_module.h" />
     <ClInclude Include="..\src\app\gimbal_module.h" />
+    <ClInclude Include="..\src\app\gimbal_states.h" />
     <ClInclude Include="..\src\app\shooter_module.h" />
     <ClInclude Include="..\src\app\led_indicator_module.h" />
     <ClInclude Include="..\src\hw\chassis_hw.h" />

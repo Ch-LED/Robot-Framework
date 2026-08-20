@@ -14,6 +14,7 @@ add_executable(cpp_advanced
     src/app/hello_module.cpp
     src/app/chassis_module.cpp
     src/app/gimbal_module.cpp
+    src/app/gimbal_states.cpp
     src/app/shooter_module.cpp
     src/app/led_indicator_module.cpp
     src/hw/chassis_hw.cpp
