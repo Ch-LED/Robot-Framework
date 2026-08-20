@@ -152,7 +152,6 @@
     <ClCompile Include="..\src\main.cpp" />
     <ClCompile Include="..\src\core\module_registry.cpp" />
     <ClCompile Include="..\src\core\command.cpp" />
-    <ClCompile Include="..\src\core\event.cpp" />
     <ClCompile Include="..\src\app\heartbeat_module.cpp" />
     <ClCompile Include="..\src\app\chassis_module.cpp" />
     <ClCompile Include="..\src\app\gimbal_module.cpp" />
@@ -169,6 +168,7 @@
     <ClInclude Include="..\src\core\module_registry.h" />
     <ClInclude Include="..\src\core\command.h" />
     <ClInclude Include="..\src\core\event.h" />
+    <ClInclude Include="..\src\core\event_bus.h" />
     <ClInclude Include="..\src\app\heartbeat_module.h" />
     <ClInclude Include="..\src\app\chassis_module.h" />
     <ClInclude Include="..\src\app\gimbal_module.h" />

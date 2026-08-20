@@ -10,7 +10,6 @@ add_executable(cpp_advanced
     src/main.cpp
     src/core/module_registry.cpp
     src/core/command.cpp
-    src/core/event.cpp
     src/app/heartbeat_module.cpp
     src/app/hello_module.cpp
     src/app/chassis_module.cpp

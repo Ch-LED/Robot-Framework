@@ -1,6 +1,7 @@
 #include "gimbal_module.h"
 
 #include "core/event.h"
+#include "core/event_bus.h"
 #include "hw/gimbal_hw.h"
 #include "utils/log.h"
 
@@ -13,34 +14,32 @@ typedef enum {
 
 static gimbal_state_t current_state = GIMBAL_IDLE;
 
-static void handle_target_found(event_t* evt) {
+static void handle_target_found(const GimbalTargetFoundEvent& evt) {
     if (current_state != GIMBAL_TRACKING) {
         current_state = GIMBAL_TRACKING;
         log_info("gimbal -> TRACKING");
     }
 }
 
-static void handle_target_lost(event_t* evt) {
+static void handle_target_lost(const GimbalTargetLostEvent& evt) {
     if (current_state == GIMBAL_TRACKING) {
         current_state = GIMBAL_LOST;
         log_info("gimbal -> LOST");
     }
 }
 
-static void handle_return_done(event_t* evt) {
+static void handle_return_done(const GimbalReturnDoneEvent& evt) {
     if (current_state == GIMBAL_RETURNING) {
         current_state = GIMBAL_IDLE;
         log_info("gimbal -> IDLE");
     }
 }
 
-static void handle_estop(event_t* evt) {
+static void handle_estop(const EstopEvent& evt) {
     if (current_state != GIMBAL_IDLE && current_state != GIMBAL_RETURNING) {
         current_state = GIMBAL_RETURNING;
         log_info("gimbal estop, returning");
-        event_t done = {0};
-        done.type = EVENT_GIMBAL_RETURN_DONE;
-        event_publish(&done);
+        EventBus::instance().publish(GimbalReturnDoneEvent());
     }
 }
 
@@ -50,11 +49,7 @@ static void gimbal_update_impl() {
         log_info("target lost, returning to center");
         current_state = GIMBAL_RETURNING;
         gimbal_hw_set_angle(0.0f, 0.0f);
-        {
-            event_t done = {0};
-            done.type = EVENT_GIMBAL_RETURN_DONE;
-            event_publish(&done);
-        }
+        EventBus::instance().publish(GimbalReturnDoneEvent());
         break;
     case GIMBAL_RETURNING:
         log_info("returning to center");
@@ -67,10 +62,10 @@ static void gimbal_update_impl() {
 GimbalModule::GimbalModule() : Module("gimbal") {}
 
 int GimbalModule::init() {
-    event_subscribe(EVENT_GIMBAL_TARGET_FOUND, handle_target_found);
-    event_subscribe(EVENT_GIMBAL_TARGET_LOST, handle_target_lost);
-    event_subscribe(EVENT_GIMBAL_RETURN_DONE, handle_return_done);
-    event_subscribe(EVENT_ESTOP, handle_estop);
+    EventBus::instance().subscribe<GimbalTargetFoundEvent>(handle_target_found);
+    EventBus::instance().subscribe<GimbalTargetLostEvent>(handle_target_lost);
+    EventBus::instance().subscribe<GimbalReturnDoneEvent>(handle_return_done);
+    EventBus::instance().subscribe<EstopEvent>(handle_estop);
     return 0;
 }
 

@@ -2,8 +2,10 @@
 #include <stdio.h>
 
 #include "log.h"
+#include "core/event.h"
+#include "core/event_bus.h"
 
-void log_info(const char *fmt, ...) {
+void log_info(const char* fmt, ...) {
     va_list args;
     va_start(args, fmt);
     printf("[INFO] ");
@@ -12,7 +14,7 @@ void log_info(const char *fmt, ...) {
     va_end(args);
 }
 
-void log_error(const char *fmt, ...) {
+void log_error(const char* fmt, ...) {
     va_list args;
     va_start(args, fmt);
     printf("[ERROR] ");
@@ -21,15 +23,15 @@ void log_error(const char *fmt, ...) {
     va_end(args);
 }
 
-static void handle_log_message(event_t *evt) {
-    log_info("%s", evt->data);
+static void handle_log_message(const LogMessageEvent& evt) {
+    log_info("%s", evt.message.c_str());
 }
 
-static void handle_system_ping(event_t *evt) {
+static void handle_system_ping(const SystemPingEvent& evt) {
     log_info("pong");
 }
 
-void log_init(void) {
-    event_subscribe(EVENT_LOG_MESSAGE, handle_log_message);
-    event_subscribe(EVENT_SYSTEM_PING, handle_system_ping);
+void log_init() {
+    EventBus::instance().subscribe<LogMessageEvent>(handle_log_message);
+    EventBus::instance().subscribe<SystemPingEvent>(handle_system_ping);
 }

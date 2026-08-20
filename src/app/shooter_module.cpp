@@ -1,6 +1,7 @@
 #include "shooter_module.h"
 
 #include "core/event.h"
+#include "core/event_bus.h"
 #include "utils/log.h"
 
 typedef enum {
@@ -12,7 +13,7 @@ typedef enum {
 static shooter_state_t current_state = SHOOTER_IDLE;
 static int cooldown_remaining = 0;
 
-static void handle_fire(event_t* evt) {
+static void handle_fire(const ShooterFireEvent& evt) {
     if (current_state == SHOOTER_IDLE) {
         current_state = SHOOTER_COOLING;
         cooldown_remaining = 10;
@@ -22,7 +23,7 @@ static void handle_fire(event_t* evt) {
     }
 }
 
-static void handle_jam(event_t* evt) {
+static void handle_jam(const ShooterJamEvent& evt) {
     if (current_state != SHOOTER_JAM_PROTECT) {
         current_state = SHOOTER_JAM_PROTECT;
         cooldown_remaining = 0;
@@ -30,14 +31,14 @@ static void handle_jam(event_t* evt) {
     }
 }
 
-static void handle_clear(event_t* evt) {
+static void handle_clear(const ShooterClearEvent& evt) {
     if (current_state == SHOOTER_JAM_PROTECT) {
         current_state = SHOOTER_IDLE;
         log_info("shooter clear, idle");
     }
 }
 
-static void handle_estop(event_t* evt) {
+static void handle_estop(const EstopEvent& evt) {
     current_state = SHOOTER_IDLE;
     cooldown_remaining = 0;
     log_info("shooter estop, idle");
@@ -64,10 +65,10 @@ static void shooter_update_impl() {
 ShooterModule::ShooterModule() : Module("shooter") {}
 
 int ShooterModule::init() {
-    event_subscribe(EVENT_SHOOTER_FIRE, handle_fire);
-    event_subscribe(EVENT_SHOOTER_JAM, handle_jam);
-    event_subscribe(EVENT_SHOOTER_CLEAR, handle_clear);
-    event_subscribe(EVENT_ESTOP, handle_estop);
+    EventBus::instance().subscribe<ShooterFireEvent>(handle_fire);
+    EventBus::instance().subscribe<ShooterJamEvent>(handle_jam);
+    EventBus::instance().subscribe<ShooterClearEvent>(handle_clear);
+    EventBus::instance().subscribe<EstopEvent>(handle_estop);
     return 0;
 }
 

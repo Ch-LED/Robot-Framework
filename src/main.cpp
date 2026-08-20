@@ -1,6 +1,5 @@
 #include "config/robot_config.h"
 #include "core/command.h"
-#include "core/event.h"
 #include "core/module_registry.h"
 #include "utils/log.h"
 
@@ -40,7 +39,6 @@ int main() {
 
     while (1) {
         command_poll();
-        event_process();
         ModuleRegistry::instance().update_all();
         sleep_ms(g_config.tick_interval_ms);
     }

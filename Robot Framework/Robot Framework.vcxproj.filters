@@ -15,9 +15,6 @@
     <ClCompile Include="..\src\core\command.cpp">
       <Filter>core</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\core\event.cpp">
-      <Filter>core</Filter>
-    </ClCompile>
     <ClCompile Include="..\src\app\heartbeat_module.cpp">
       <Filter>app</Filter>
     </ClCompile>
@@ -60,6 +57,9 @@
       <Filter>core</Filter>
     </ClInclude>
     <ClInclude Include="..\src\core\event.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\core\event_bus.h">
       <Filter>core</Filter>
     </ClInclude>
     <ClInclude Include="..\src\app\heartbeat_module.h">
