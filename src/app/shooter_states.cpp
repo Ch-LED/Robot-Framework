@@ -15,7 +15,8 @@ void ShooterIdleState::handle_event(ShooterContext& ctx, const Event& event) {
 
 void ShooterIdleState::update(ShooterContext& ctx) {}
 
-ShooterCoolingState::ShooterCoolingState() : cooldown_remaining_(10) {}
+ShooterCoolingState::ShooterCoolingState()
+    : cooldown_end_(std::chrono::steady_clock::now() + std::chrono::milliseconds(3000)) {}
 
 void ShooterCoolingState::handle_event(ShooterContext& ctx, const Event& event) {
     if (typeid(event) == typeid(ShooterJamEvent)) {
@@ -28,12 +29,13 @@ void ShooterCoolingState::handle_event(ShooterContext& ctx, const Event& event) 
 }
 
 void ShooterCoolingState::update(ShooterContext& ctx) {
-    cooldown_remaining_--;
-    if (cooldown_remaining_ <= 0) {
+    auto now = std::chrono::steady_clock::now();
+    if (now >= cooldown_end_) {
         log_info("shooter cooldown done");
         ctx.change_state(std::make_unique<ShooterIdleState>());
     } else {
-        log_info("shooter cooldown remaining: %d", cooldown_remaining_);
+        auto remaining = std::chrono::duration_cast<std::chrono::milliseconds>(cooldown_end_ - now).count();
+        log_info("shooter cooldown remaining: %lld ms", remaining);
     }
 }
 

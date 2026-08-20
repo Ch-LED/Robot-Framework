@@ -1,5 +1,6 @@
 #pragma once
 
+#include <chrono>
 #include <memory>
 
 #include "core/event.h"
@@ -26,7 +27,7 @@ public:
     void update(ShooterContext& ctx) override;
 
 private:
-    int cooldown_remaining_;
+    std::chrono::steady_clock::time_point cooldown_end_;
 };
 
 class ShooterJamProtectState : public ShooterState {
