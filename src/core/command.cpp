@@ -1,35 +1,45 @@
-#include <stdio.h>
-#include <string.h>
+#include <cstdio>
+#include <iostream>
+#include <optional>
+#include <string>
+#include <string_view>
 
 #include "command.h"
 #include "event.h"
 #include "event_bus.h"
 
-void command_poll() {
-    char line[128];
+// Parse "chassis set vx vy wz". Returns nullopt when the format does not match.
+static std::optional<ChassisSetTwistEvent> parse_chassis_set(std::string_view line) {
     float vx, vy, wz;
-    if (fgets(line, sizeof(line), stdin) == NULL) {
+    if (sscanf(line.data(), "chassis set %f %f %f", &vx, &vy, &wz) == 3) {
+        return ChassisSetTwistEvent(vx, vy, wz);
+    }
+    return std::nullopt;
+}
+
+void command_poll() {
+    std::string line;
+    if (!std::getline(std::cin, line)) {
         return;
     }
-    line[strcspn(line, "\n")] = '\0';
 
-    if (strncmp(line, "log ", 4) == 0) {
-        EventBus::instance().publish(LogMessageEvent(line + 4));
-    } else if (strcmp(line, "system ping") == 0) {
+    if (line.starts_with("log ")) {
+        EventBus::instance().publish(LogMessageEvent(line.substr(4)));
+    } else if (line == "system ping") {
         EventBus::instance().publish(SystemPingEvent());
-    } else if (sscanf(line, "chassis set %f %f %f", &vx, &vy, &wz) == 3) {
-        EventBus::instance().publish(ChassisSetTwistEvent(vx, vy, wz));
-    } else if (strcmp(line, "gimbal found") == 0) {
+    } else if (auto evt = parse_chassis_set(line)) {
+        EventBus::instance().publish(*evt);
+    } else if (line == "gimbal found") {
         EventBus::instance().publish(GimbalTargetFoundEvent());
-    } else if (strcmp(line, "gimbal lost") == 0) {
+    } else if (line == "gimbal lost") {
         EventBus::instance().publish(GimbalTargetLostEvent());
-    } else if (strcmp(line, "shooter fire") == 0) {
+    } else if (line == "shooter fire") {
         EventBus::instance().publish(ShooterFireEvent());
-    } else if (strcmp(line, "shooter jam") == 0) {
+    } else if (line == "shooter jam") {
         EventBus::instance().publish(ShooterJamEvent());
-    } else if (strcmp(line, "shooter clear") == 0) {
+    } else if (line == "shooter clear") {
         EventBus::instance().publish(ShooterClearEvent());
-    } else if (strcmp(line, "estop") == 0) {
+    } else if (line == "estop") {
         EventBus::instance().publish(EstopEvent());
     }
 }

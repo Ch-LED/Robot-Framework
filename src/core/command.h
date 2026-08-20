@@ -1,6 +1,3 @@
-#ifndef COMMAND_H
-#define COMMAND_H
+#pragma once
 
-void command_poll(void);
-
-#endif
+void command_poll();
