@@ -1,7 +1,11 @@
+#include <memory>
+
 #include "config/robot_config.h"
 #include "core/command.h"
+#include "core/di_container.h"
 #include "core/module_registry.h"
 #include "utils/log.h"
+#include "utils/logger.h"
 
 // Module headers: including them (and referencing the global instances below)
 // keeps their translation units linked, so their constructors auto-register them.
@@ -21,6 +25,9 @@
 #endif
 
 int main() {
+    // Dependency injection: register the logging service under its interface.
+    DIContainer::instance().register_service<ILogger>(std::make_shared<LogService>());
+
     // Referencing the instances ensures the linker keeps them; registration
     // already happened in their constructors.
     (void)&heartbeat_instance;

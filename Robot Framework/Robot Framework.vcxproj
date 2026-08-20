@@ -171,6 +171,7 @@
     <ClInclude Include="..\src\core\command.h" />
     <ClInclude Include="..\src\core\event.h" />
     <ClInclude Include="..\src\core\event_bus.h" />
+    <ClInclude Include="..\src\core\di_container.h" />
     <ClInclude Include="..\src\app\heartbeat_module.h" />
     <ClInclude Include="..\src\app\chassis_module.h" />
     <ClInclude Include="..\src\app\gimbal_module.h" />
@@ -182,6 +183,7 @@
     <ClInclude Include="..\src\hw\gimbal_hw.h" />
     <ClInclude Include="..\src\app\hello_module.h" />
     <ClInclude Include="..\src\utils\log.h" />
+    <ClInclude Include="..\src\utils\logger.h" />
     <ClInclude Include="..\src\utils\scoped_timer.h" />
     <ClInclude Include="..\src\config\robot_config.h" />
   </ItemGroup>

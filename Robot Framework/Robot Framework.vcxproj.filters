@@ -68,6 +68,9 @@
     <ClInclude Include="..\src\core\event_bus.h">
       <Filter>core</Filter>
     </ClInclude>
+    <ClInclude Include="..\src\core\di_container.h">
+      <Filter>core</Filter>
+    </ClInclude>
     <ClInclude Include="..\src\app\heartbeat_module.h">
       <Filter>app</Filter>
     </ClInclude>
@@ -99,6 +102,9 @@
       <Filter>app</Filter>
     </ClInclude>
     <ClInclude Include="..\src\utils\log.h">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\utils\logger.h">
       <Filter>utils</Filter>
     </ClInclude>
     <ClInclude Include="..\src\utils\scoped_timer.h">

@@ -1,15 +1,18 @@
 #include "hello_module.h"
 
-#include "utils/log.h"
+#include "core/di_container.h"
 
 HelloModule::HelloModule() : Module("hello") {}
 
 int HelloModule::init() {
+    logger_ = DIContainer::instance().resolve<ILogger>();
     return 0;
 }
 
 void HelloModule::update() {
-    log_info("hello from robot");
+    if (logger_) {
+        logger_->info("hello from robot");
+    }
 }
 
 HelloModule hello_instance;

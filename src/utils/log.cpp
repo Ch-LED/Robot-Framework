@@ -2,6 +2,7 @@
 #include <stdio.h>
 
 #include "log.h"
+#include "logger.h"
 #include "core/event.h"
 #include "core/event_bus.h"
 
@@ -15,6 +16,24 @@ void log_info(const char* fmt, ...) {
 }
 
 void log_error(const char* fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    printf("[ERROR] ");
+    vprintf(fmt, args);
+    printf("\n");
+    va_end(args);
+}
+
+void LogService::info(const char* fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    printf("[INFO] ");
+    vprintf(fmt, args);
+    printf("\n");
+    va_end(args);
+}
+
+void LogService::error(const char* fmt, ...) {
     va_list args;
     va_start(args, fmt);
     printf("[ERROR] ");
